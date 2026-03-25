@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>王振宇 | 星际档案库</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 星空背景 -->
+    <div class="starfield" id="starfield"></div>
+    
+    <!-- 飞船舷窗框架 -->
+    <div class="cockpit-frame">
+        <div class="window-corner tl"></div>
+        <div class="window-corner tr"></div>
+        <div class="window-corner bl"></div>
+        <div class="window-corner br"></div>
+    </div>
+
+    <!-- 主控制台 -->
+    <div class="main-container">
+        <!-- 飞船导航控制台 -->
+        <nav class="nav-console">
+            <div class="console-header">
+                <div class="system-status">
+                    <span class="status-dot" id="statusDot"></span>
+                    <span class="status-text">SYSTEM ONLINE</span>
+                </div>
+                <div class="console-title">星际导航控制台</div>
+            </div>
+            <div class="nav-buttons">
+                <button class="nav-btn active" data-module="personal" data-color="gold">
+                    <span class="btn-icon">◈</span>
+                    <span class="btn-text">个人信息</span>
+                    <div class="btn-light"></div>
+                </button>
+                <button class="nav-btn" data-module="career" data-color="blue">
+                    <span class="btn-icon">◉</span>
+                    <span class="btn-text">职业简介</span>
+                    <div class="btn-light"></div>
+                </button>
+                <button class="nav-btn" data-module="skills" data-color="cyan">
+                    <span class="btn-icon">✦</span>
+                    <span class="btn-text">技能展示</span>
+                    <div class="btn-light"></div>
+                </button>
+            </div>
+            <div class="console-decoration">
+                <div class="decoration-line"></div>
+                <div class="hologram-projector"></div>
+                <div class="decoration-line"></div>
+            </div>
+        </nav>
+
+        <!-- 内容显示区域 -->
+        <main class="content-display" id="contentDisplay">
+            
+            <!-- 模块一：个人信息 -->
+            <section class="module module-personal active" id="modulePersonal">
+                <div class="planet-container" id="planetContainer">
+                    <div class="planet" id="planet">
+                        <div class="planet-sphere main"></div>
+                        <div class="planet-sphere shading"></div>
+                        <div class="planet-sphere terrain"></div>
+                        <div class="planet-surface"></div>
+                        <div class="planet-atmosphere"></div>
+                        <div class="planet-ring"></div>
+                    </div>
+                    <div class="orbit-particles">
+                        <span></span><span></span><span></span>
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+                <div class="personal-info hologram-text">
+                    <h1 class="name">
+                        <span class="name-char">王</span>
+                        <span class="name-char">振</span>
+                        <span class="name-char">宇</span>
+                    </h1>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span class="contact-icon">📡</span>
+                            <div class="contact-detail">
+                                <span class="label">通讯频率</span>
+                                <span class="value" data-scramble>13919043436</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">✉</span>
+                            <div class="contact-detail">
+                                <span class="label">星际信箱</span>
+                                <span class="value" data-scramble>13919043436@163.com</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="identity-badge">
+                        <span class="badge-glow"></span>
+                        <span class="badge-text">大数据应用顾问</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 模块二：职业简介 -->
+            <section class="module module-career" id="moduleCareer">
+                <div class="hatch-container">
+                    <div class="hatch left"></div>
+                    <div class="hatch right"></div>
+                </div>
+                <div class="career-content">
+                    <div class="career-header">
+                        <div class="rank-insignia">
+                            <div class="insignia-bar"></div>
+                            <div class="insignia-bar"></div>
+                            <div class="insignia-bar"></div>
+                        </div>
+                        <h2 class="career-title">
+                            <span class="title-line" data-hologram>大数据应用顾问</span>
+                        </h2>
+                    </div>
+                    <div class="career-body">
+                        <div class="info-panel">
+                            <div class="panel-header">
+                                <span class="panel-icon">◈</span>
+                                <span>擅长领域</span>
+                            </div>
+                            <div class="panel-content">
+                                <div class="tag-container">
+                                    <span class="tech-tag">大数据全栈技术</span>
+                                    <span class="tech-tag">AI 基础技术落地应用</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="info-panel">
+                            <div class="panel-header">
+                                <span class="panel-icon">◉</span>
+                                <span>核心能力</span>
+                            </div>
+                            <div class="panel-content">
+                                <div class="ability-list">
+                                    <div class="ability-item">
+                                        <div class="ability-bar">
+                                            <div class="ability-fill" style="--fill: 95%"></div>
+                                        </div>
+                                        <span>大数据项目规划</span>
+                                    </div>
+                                    <div class="ability-item">
+                                        <div class="ability-bar">
+                                            <div class="ability-fill" style="--fill: 92%"></div>
+                                        </div>
+                                        <span>技术方案设计</span>
+                                    </div>
+                                    <div class="ability-item">
+                                        <div class="ability-bar">
+                                            <div class="ability-fill" style="--fill: 88%"></div>
+                                        </div>
+                                        <span>跨领域技术融合</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="experience-timeline">
+                        <div class="timeline-header">任务履历</div>
+                        <div class="timeline-content">
+                            <p class="timeline-text" data-typewriter>
+                                具备丰富的企业级大数据项目实施经验，专注于数据价值挖掘与技术方案落地...
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 模块三：技能展示 -->
+            <section class="module module-skills" id="moduleSkills">
+                <div class="hyperspace-container" id="hyperspace">
+                    <div class="hyperspace-lines"></div>
+                </div>
+                <div class="skills-core" id="skillsCore">
+                    <div class="core-orb"></div>
+                </div>
+                <div class="skills-grid" id="skillsGrid">
+                    <div class="skill-card" data-skill="collection">
+                        <div class="card-shield"></div>
+                        <div class="card-content">
+                            <div class="skill-icon">
+                                <svg viewBox="0 0 64 64">
+                                    <circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M20 32 L32 20 L44 32 L32 44 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="32" cy="32" r="8" fill="currentColor"/>
+                                </svg>
+                            </div>
+                            <h3 class="skill-name">采集方案设计</h3>
+                            <p class="skill-desc">多源数据采集架构规划</p>
+                            <div class="skill-level">
+                                <div class="level-dots">
+                                    <span class="active"></span>
+                                    <span class="active"></span>
+                                    <span class="active"></span>
+                                    <span class="active"></span>
+                                    <span class="active"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="skill-card" data-skill="access">
+                        <div class="card-shield"></div>
+                        <div class="card-content">
+                            <div class="skill-icon">
+                                <svg viewBox="0 0 64 64">
+                                    <rect x="8" y="16" width="48" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
+                                    <line x1="8" y1="28" x2="56" y2="28" stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="20" cy="22" r="3" fill="currentColor"/>
+                                    <circle cx="32" cy="22" r="3" fill="currentColor"/>
+                                    <circle cx="44" cy="22" r="3" fill="currentColor"/>
+                                </svg>
+                            </div>
+                            <h3 class="skill-name">数据接入方案</h3>
+                            <p class="skill-desc">企业数据集成与管道设计</p>
+                            <div class="skill-level">
+                                <div class="level-dots">
+                                    <span class="active"></span>
+                                    <span class="active"></span>
+                                    <span class="active"></span>
+                                    <span class="active"></span>
+                                    <span class="active"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="skill-card" data-skill="dev">
+                        <div class="card-shield"></div>
+                        <div class="card-content">
+                            <div class="skill-icon">
+                                <svg viewBox="0 0 64 64">
+                                    <polyline points="16 24 8 32 16 40" fill="none" stroke="currentColor" stroke-width="2"/>
+                                    <polyline points="48 24 56 32 48 40" fill="none" stroke="currentColor" stroke-width="2"/>
+                                    <line x1="24" y1="40" x2="40" y2="24" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <h3 class="skill-name">编程开发</h3>
+                            <p class="skill-desc">数据处理与应用开发</p>
+                            <div class="skill-level">
+                                <div class="level-dots">
+                                    <span class="active"></span>
+                                    <span class="active"></span>
+                                    <span class="active"></span>
+                                    <span class="active"></span>
+                                    <span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- 特效层 -->
+        <div class="scan-line" id="scanLine"></div>
+        <div class="transition-overlay" id="transitionOverlay"></div>
+        
+        <!-- 底部控制台状态 -->
+        <div class="console-footer">
+            <div class="footer-readout">
+                <span id="readoutText">等待指令...</span>
+            </div>
+            <div class="footer-indicators">
+                <div class="indicator" data-ind="power"></div>
+                <div class="indicator" data-ind="data"></div>
+                <div class="indicator" data-ind="comm"></div>
+                <div class="indicator" data-ind="nav"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== 星空背景生成 ====================
+        function createStarfield() {
+            const container = document.getElementById('starfield');
+            const starCount = 200;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                star.style.animationDelay = `${Math.random() * 3}s`;
+                star.style.animationDuration = `${2 + Math.random() * 3}s`;
+                
+                // 随机星星大小
+                const size = Math.random();
+                if (size > 0.9) {
+                    star.classList.add('bright');
+                } else if (size > 0.7) {
+                    star.classList.add('medium');
+                }
+                
+                container.appendChild(star);
+            }
+        }
+
+        // ==================== 系统状态管理 ====================
+        const State = {
+            currentModule: 'personal',
+            isTransitioning: false,
+            colors: {
+                personal: '#ffd700',
+                career: '#00bfff',
+                skills: '#00ffff'
+            }
+        };
+
+        // ==================== 模块切换控制器 ====================
+        class ModuleController {
+            constructor() {
+                this.modules = {
+                    personal: document.getElementById('modulePersonal'),
+                    career: document.getElementById('moduleCareer'),
+                    skills: document.getElementById('moduleSkills')
+                };
+                this.navBtns = document.querySelectorAll('.nav-btn');
+                this.statusDot = document.getElementById('statusDot');
+                this.readoutText = document.getElementById('readoutText');
+                this.init();
+            }
+
+            init() {
+                this.navBtns.forEach(btn => {
+                    btn.addEventListener('click', (e) => this.handleNavClick(e));
+                });
+            }
+
+            async handleNavClick(e) {
+                if (State.isTransitioning) return;
+                
+                const targetModule = e.currentTarget.dataset.module;
+                if (targetModule === State.currentModule) return;
+
+                State.isTransitioning = true;
+                this.updateNavState(targetModule);
+                
+                try {
+                    // 触发切换特效
+                    await this.performTransition(State.currentModule, targetModule);
+                    State.currentModule = targetModule;
+                } catch (error) {
+                    console.error('Navigation failed:', error);
+                    // 备用：直接切换
+                    this.switchModule(targetModule);
+                    State.currentModule = targetModule;
+                } finally {
+                    State.isTransitioning = false;
+                }
+            }
+
+            updateNavState(activeModule) {
+                this.navBtns.forEach(btn => {
+                    const isActive = btn.dataset.module === activeModule;
+                    btn.classList.toggle('active', isActive);
+                    
+                    // 更新按钮光效颜色
+                    const light = btn.querySelector('.btn-light');
+                    if (isActive) {
+                        const color = State.colors[activeModule];
+                        light.style.boxShadow = `0 0 20px ${color}, 0 0 40px ${color}`;
+                    }
+                });
+            }
+
+            async performTransition(from, to) {
+                const transitionMap = {
+                    'personal-career': () => this.transitionPersonalToCareer(),
+                    'career-skills': () => this.transitionCareerToSkills(),
+                    'skills-personal': () => this.transitionSkillsToPersonal(),
+                    'career-personal': () => this.transitionCareerToPersonal(),
+                    'skills-career': () => this.transitionSkillsToCareer(),
+                    'personal-skills': () => this.transitionPersonalToSkills()
+                };
+
+                const key = `${from}-${to}`;
+                if (transitionMap[key]) {
+                    try {
+                        await transitionMap[key]();
+                    } catch (error) {
+                        console.error(`Transition ${key} failed:`, error);
+                        // 备用：直接切换
+                        this.switchModule(to);
+                    }
+                } else {
+                    await this.defaultTransition(to);
+                }
+            }
+
+            // 特效1: 个人信息 → 职业简介 (星际扫描)
+            async transitionPersonalToCareer() {
+                this.updateReadout('启动星际扫描程序...');
+                this.pulseIndicators('yellow');
+                
+                // 行星缩小隐退
+                const planet = document.querySelector('.planet-container');
+                planet.style.transform = 'scale(0.5) rotateY(180deg)';
+                planet.style.opacity = '0';
+
+                // 扫描线动画
+                await this.scanLineEffect('#00bfff');
+                
+                // 先切换模块（舱门默认是关闭状态遮挡内容，内容初始隐藏）
+                this.switchModule('career', false);
+                
+                // 等待一小让模块显示
+                await this.wait(100);
+                
+                // 舱门打开
+                await this.hatchOpenEffect();
+                
+                // 显示职业内容
+                this.showCareerContent();
+                
+                // 全息文字逐字显示
+                await this.hologramTextEffect();
+                
+                this.updateReadout('身份核验完成 - 数据舱已开启');
+                this.pulseIndicators('blue');
+            }
+
+            // 特效2: 职业简介 → 技能展示 (超空间跃迁)
+            async transitionCareerToSkills() {
+                try {
+                    this.updateReadout('启动超空间引擎...');
+                    this.pulseIndicators('cyan');
+                    
+                    // 内容雾化消散
+                    const careerContent = document.querySelector('.career-content');
+                    if (careerContent) {
+                        careerContent.style.filter = 'blur(20px)';
+                        careerContent.style.opacity = '0';
+                    }
+
+                    // 超空间跃迁
+                    await this.hyperspaceEffect();
+                    
+                    // 显示技能模块（此时卡片是隐藏的）
+                    this.switchModule('skills');
+                    
+                    // 等待模块完全显示（给CSS过渡足够的时间）
+                    await this.wait(500);
+                    
+                    // 光球炸裂，卡片展开
+                    await this.skillsExpandEffect();
+                    
+                    this.updateReadout('跃迁完成 - 技能数据已加载');
+                    this.pulseIndicators('gold');
+                } catch (error) {
+                    console.error('Transition error:', error);
+                    // 备用：直接显示技能模块
+                    this.switchModule('skills');
+                    this.showSkillsDirectly();
+                }
+            }
+
+            // 特效3: 技能展示 → 个人信息 (行星归位)
+            async transitionSkillsToPersonal() {
+                this.updateReadout('启动返航程序...');
+                this.pulseIndicators('multicolor');
+                
+                // 技能卡片收缩
+                const cards = document.querySelectorAll('.skill-card');
+                cards.forEach((card, i) => {
+                    setTimeout(() => {
+                        card.style.transform = 'scale(0) rotateY(360deg)';
+                        card.style.opacity = '0';
+                    }, i * 100);
+                });
+
+                await this.wait(600);
+                
+                // 显示个人模块
+                this.switchModule('personal');
+                
+                // 行星归位
+                const planet = document.querySelector('.planet-container');
+                planet.style.transform = 'scale(1) rotateY(0deg)';
+                planet.style.opacity = '1';
+                
+                // 全息文字显示
+                await this.personalRevealEffect();
+                
+                this.updateReadout('主界面已重启 - 系统待机中');
+                this.pulseIndicators('yellow');
+            }
+
+            // 其他过渡效果
+            async transitionCareerToPersonal() {
+                this.updateReadout('返航至主界面...');
+                this.pulseIndicators('multicolor');
+                
+                // 职业内容先淡出
+                const careerContent = document.querySelector('.career-content');
+                careerContent.style.opacity = '0';
+                await this.wait(300);
+                
+                // 舱门关闭
+                const leftHatch = document.querySelector('.hatch.left');
+                const rightHatch = document.querySelector('.hatch.right');
+                leftHatch.style.transform = 'translateX(0)';
+                rightHatch.style.transform = 'translateX(0)';
+                
+                await this.wait(600);
+                
+                // 切换至个人模块
+                this.switchModule('personal', true);
+                
+                // 行星归位
+                const planet = document.querySelector('.planet-container');
+                planet.style.transform = 'scale(1) rotateY(0deg)';
+                planet.style.opacity = '1';
+                
+                // 全息文字显示
+                await this.personalRevealEffect();
+                
+                this.updateReadout('主界面已重启 - 系统待机中');
+                this.pulseIndicators('yellow');
+            }
+
+            async transitionSkillsToCareer() {
+                this.updateReadout('切换至职业档案...');
+                this.pulseIndicators('blue');
+                
+                // 技能卡片收缩
+                const cards = document.querySelectorAll('.skill-card');
+                cards.forEach((card, i) => {
+                    setTimeout(() => {
+                        card.style.opacity = '0';
+                        card.style.transform = 'scale(0.8) rotateY(-90deg)';
+                    }, i * 100);
+                });
+                
+                await this.wait(600);
+                
+                // 扫描线效果
+                await this.scanLineEffect('#00bfff');
+                
+                // 显示职业模块（舱门关闭，内容隐藏）
+                this.switchModule('career', false);
+                await this.wait(100);
+                
+                // 舱门打开
+                await this.hatchOpenEffect();
+                
+                // 显示职业内容
+                this.showCareerContent();
+                
+                // 全息文字显示
+                await this.hologramTextEffect();
+                
+                this.updateReadout('身份核验完成 - 数据舱已开启');
+                this.pulseIndicators('blue');
+            }
+
+            async transitionPersonalToSkills() {
+                try {
+                    this.updateReadout('启动超空间引擎...');
+                    this.pulseIndicators('cyan');
+                    
+                    // 行星隐退
+                    const planet = document.querySelector('.planet-container');
+                    if (planet) planet.style.opacity = '0';
+                    await this.wait(400);
+                    
+                    // 超空间跃迁效果
+                    await this.hyperspaceEffect();
+                    
+                    // 显示技能模块
+                    this.switchModule('skills');
+                    await this.wait(500);
+                    
+                    // 光球炸裂，卡片展开
+                    await this.skillsExpandEffect();
+                    
+                    this.updateReadout('跃迁完成 - 技能数据已加载');
+                    this.pulseIndicators('gold');
+                } catch (error) {
+                    console.error('Transition error:', error);
+                    // 备用：直接显示技能模块
+                    this.switchModule('skills');
+                    this.showSkillsDirectly();
+                }
+            }
+
+            async defaultTransition(to) {
+                Object.values(this.modules).forEach(m => m.classList.remove('active'));
+                await this.wait(300);
+                this.modules[to].classList.add('active');
+                await this.wait(300);
+            }
+
+            // ============ 特效组件 ============
+            
+            async scanLineEffect(color) {
+                const scanLine = document.getElementById('scanLine');
+                scanLine.style.background = `linear-gradient(180deg, transparent, ${color}, transparent)`;
+                scanLine.style.opacity = '1';
+                scanLine.style.animation = 'scanDown 1.5s ease-in-out';
+                
+                await this.wait(1500);
+                scanLine.style.opacity = '0';
+                scanLine.style.animation = '';
+            }
+
+            async hatchOpenEffect() {
+                const leftHatch = document.querySelector('.hatch.left');
+                const rightHatch = document.querySelector('.hatch.right');
+                
+                leftHatch.style.transform = 'translateX(-100%)';
+                rightHatch.style.transform = 'translateX(100%)';
+                
+                await this.wait(800);
+            }
+
+            async hologramTextEffect() {
+                const hologramElements = document.querySelectorAll('[data-hologram], .title-line');
+                hologramElements.forEach((el, i) => {
+                    setTimeout(() => {
+                        el.style.opacity = '1';
+                        el.style.transform = 'translateY(0)';
+                    }, i * 200);
+                });
+                await this.wait(1000);
+            }
+
+            async hyperspaceEffect() {
+                const hyperspace = document.getElementById('hyperspace');
+                if (!hyperspace) return;
+                
+                hyperspace.style.opacity = '1';
+                
+                // 创建超空间线条
+                const lines = hyperspace.querySelector('.hyperspace-lines');
+                if (lines) {
+                    lines.innerHTML = '';
+                    for (let i = 0; i < 50; i++) {
+                        const line = document.createElement('div');
+                        line.className = 'hyperspace-line';
+                        line.style.left = `${Math.random() * 100}%`;
+                        line.style.animationDelay = `${Math.random() * 0.5}s`;
+                        line.style.animationDuration = `${0.5 + Math.random() * 0.5}s`;
+                        lines.appendChild(line);
+                    }
+                }
+
+                await this.wait(1500);
+                hyperspace.style.opacity = '0';
+            }
+
+            async skillsExpandEffect() {
+                const cards = document.querySelectorAll('.skill-card');
+                const orb = document.querySelector('.skills-core');
+                
+                if (!orb || cards.length === 0) {
+                    console.warn('Skills elements not found');
+                    // 备用：直接显示卡片
+                    cards.forEach(card => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'scale(1) rotateY(0deg)';
+                    });
+                    return;
+                }
+                
+                // 光球出现（保持居中定位）
+                orb.style.opacity = '1';
+                orb.style.transform = 'translate(-50%, -50%) scale(1)';
+                
+                await this.wait(600);
+                
+                // 光球炸裂
+                orb.style.transform = 'translate(-50%, -50%) scale(3)';
+                orb.style.opacity = '0';
+                
+                await this.wait(200);
+                
+                // 卡片展开
+                cards.forEach((card, i) => {
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'scale(1) rotateY(0deg)';
+                    }, i * 200);
+                });
+                
+                await this.wait(1000);
+            }
+            
+            // 直接显示技能卡片（用于调试）
+            showSkillsDirectly() {
+                const cards = document.querySelectorAll('.skill-card');
+                cards.forEach(card => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'scale(1) rotateY(0deg)';
+                });
+            }
+
+            async personalRevealEffect() {
+                const chars = document.querySelectorAll('.name-char');
+                chars.forEach((char, i) => {
+                    setTimeout(() => {
+                        char.style.opacity = '1';
+                        char.style.transform = 'translateY(0) scale(1)';
+                    }, i * 150);
+                });
+                
+                const contacts = document.querySelectorAll('.contact-item');
+                contacts.forEach((item, i) => {
+                    setTimeout(() => {
+                        item.style.opacity = '1';
+                        item.style.transform = 'translateX(0)';
+                    }, 500 + i * 200);
+                });
+                
+                await this.wait(1200);
+            }
+
+            switchModule(moduleName, showContent = true) {
+                // 先隐藏所有模块
+                Object.values(this.modules).forEach(m => {
+                    m.classList.remove('active');
+                    m.style.opacity = '';
+                });
+                
+                const target = this.modules[moduleName];
+                if (!target) {
+                    console.error('Module not found:', moduleName);
+                    return;
+                }
+                
+                // 重置动画状态（在添加active类之前）
+                this.resetModuleState(moduleName, showContent);
+                
+                // 显示目标模块
+                target.classList.add('active');
+            }
+
+            resetModuleState(moduleName, showContent = true) {
+                if (moduleName === 'career') {
+                    const content = document.querySelector('.career-content');
+                    content.style.filter = '';
+                    // 初始隐藏内容，等待舱门打开后显示
+                    content.style.opacity = showContent ? '0' : '1';
+                    
+                    // 舱门保持关闭状态（默认位置），等待动画打开
+                    const leftHatch = document.querySelector('.hatch.left');
+                    const rightHatch = document.querySelector('.hatch.right');
+                    if (leftHatch) leftHatch.style.transform = 'translateX(0)';
+                    if (rightHatch) rightHatch.style.transform = 'translateX(0)';
+                    
+                    // 重置全息文字状态（隐藏，等待动画显示）
+                    const hologramElements = document.querySelectorAll('[data-hologram], .title-line');
+                    hologramElements.forEach(el => {
+                        el.style.opacity = '0';
+                        el.style.transform = 'translateY(20px)';
+                    });
+                } else if (moduleName === 'skills') {
+                    // 重置技能卡片状态
+                    const cards = document.querySelectorAll('.skill-card');
+                    cards.forEach(card => {
+                        card.style.opacity = '0';
+                        card.style.transform = 'scale(0.8) rotateY(90deg)';
+                    });
+                    
+                    // 重置光球
+                    const orb = document.querySelector('.skills-core');
+                    if (orb) {
+                        orb.style.opacity = '0';
+                        orb.style.transform = 'translate(-50%, -50%) scale(0)';
+                    }
+                } else if (moduleName === 'personal') {
+                    // 重置行星状态
+                    const planet = document.querySelector('.planet-container');
+                    if (planet) {
+                        planet.style.transform = 'scale(1) rotateY(0deg)';
+                        planet.style.opacity = '1';
+                    }
+                    
+                    // 重置文字状态
+                    const chars = document.querySelectorAll('.name-char');
+                    chars.forEach(char => {
+                        char.style.opacity = showContent ? '1' : '0';
+                        char.style.transform = showContent ? 'translateY(0) scale(1)' : 'translateY(30px) scale(0.8)';
+                    });
+                    
+                    const contacts = document.querySelectorAll('.contact-item');
+                    contacts.forEach(item => {
+                        item.style.opacity = showContent ? '1' : '0';
+                        item.style.transform = showContent ? 'translateX(0)' : 'translateX(-30px)';
+                    });
+                }
+            }
+            
+            // 显示职业内容（舱门打开后调用）
+            showCareerContent() {
+                const content = document.querySelector('.career-content');
+                content.style.opacity = '1';
+            }
+
+            pulseIndicators(color) {
+                const indicators = document.querySelectorAll('.indicator');
+                indicators.forEach((ind, i) => {
+                    setTimeout(() => {
+                        ind.style.background = color === 'multicolor' 
+                            ? ['#ffd700', '#00bfff', '#00ffff'][i % 3]
+                            : color;
+                        ind.style.boxShadow = `0 0 15px ${ind.style.background}`;
+                    }, i * 50);
+                });
+            }
+
+            updateReadout(text) {
+                this.readoutText.style.opacity = '0';
+                setTimeout(() => {
+                    this.readoutText.textContent = text;
+                    this.readoutText.style.opacity = '1';
+                }, 200);
+            }
+
+            wait(ms) {
+                return new Promise(resolve => setTimeout(resolve, ms));
+            }
+        }
+
+        // ==================== 文字扰码特效 ====================
+        class TextScramble {
+            constructor(el) {
+                this.el = el;
+                this.chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*';
+                this.originalText = el.textContent;
+            }
+
+            scramble() {
+                let iteration = 0;
+                const maxIterations = this.originalText.length * 3;
+                
+                const interval = setInterval(() => {
+                    this.el.textContent = this.originalText
+                        .split('')
+                        .map((char, index) => {
+                            if (char === ' ' || char === '@' || char === '.') return char;
+                            if (index < iteration / 3) return this.originalText[index];
+                            return this.chars[Math.floor(Math.random() * this.chars.length)];
+                        })
+                        .join('');
+                    
+                    iteration++;
+                    
+                    if (iteration >= maxIterations) {
+                        clearInterval(interval);
+                        this.el.textContent = this.originalText;
+                    }
+                }, 30);
+            }
+        }
+
+        // ==================== 3D行星交互 ====================
+        function initPlanet3D() {
+            const planetContainer = document.getElementById('planetContainer');
+            const planet = document.getElementById('planet');
+            if (!planetContainer || !planet) return;
+
+            let rafId = null;
+            let targetRotateX = 5;
+            let targetRotateY = 0;
+            let currentRotateX = 5;
+            let currentRotateY = 0;
+
+            function updatePlanetRotation() {
+                // 平滑插值
+                const ease = 0.08;
+                currentRotateX += (targetRotateX - currentRotateX) * ease;
+                currentRotateY += (targetRotateY - currentRotateY) * ease;
+
+                // 应用旋转，保持原有的自转动画基础上添加倾斜
+                planet.style.transform = `rotateX(${currentRotateX}deg) rotateY(${currentRotateY}deg)`;
+
+                rafId = requestAnimationFrame(updatePlanetRotation);
+            }
+
+            // 鼠标移动事件
+            planetContainer.addEventListener('mousemove', (e) => {
+                const rect = planetContainer.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+
+                // 计算鼠标相对于行星中心的位置 (-1 到 1)
+                const percentX = (e.clientX - centerX) / (rect.width / 2);
+                const percentY = (e.clientY - centerY) / (rect.height / 2);
+
+                // 设置目标旋转角度 (最大倾斜25度)
+                targetRotateY = percentX * 25;
+                targetRotateX = 5 - percentY * 20;
+            });
+
+            // 鼠标离开时恢复默认
+            planetContainer.addEventListener('mouseleave', () => {
+                targetRotateX = 5;
+                targetRotateY = 0;
+            });
+
+            // 开始动画循环
+            updatePlanetRotation();
+
+            // 返回清理函数
+            return () => {
+                if (rafId) cancelAnimationFrame(rafId);
+            };
+        }
+
+        // ==================== 初始化 ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            createStarfield();
+            
+            // 初始化3D行星
+            initPlanet3D();
+            
+            const controller = new ModuleController();
+            
+            // 初始化文字扰码效果
+            document.querySelectorAll('[data-scramble]').forEach(el => {
+                const scrambler = new TextScramble(el);
+                el.addEventListener('mouseenter', () => scrambler.scramble());
+            });
+
+            // 导航按钮交互增强
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-3px)';
+                });
+                btn.addEventListener('mouseleave', function() {
+                    this.style.transform = '';
+                });
+            });
+
+            // 技能卡片交互
+            document.querySelectorAll('.skill-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px) scale(1.05)';
+                    const shield = this.querySelector('.card-shield');
+                    if (shield) {
+                        shield.style.borderColor = '#ffd700';
+                        shield.style.boxShadow = '0 0 30px rgba(255, 215, 0, 0.5), inset 0 0 30px rgba(255, 215, 0, 0.1)';
+                    }
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = '';
+                    const shield = this.querySelector('.card-shield');
+                    if (shield) {
+                        shield.style.borderColor = '';
+                        shield.style.boxShadow = '';
+                    }
+                });
+            });
+
+            // 初始动画
+            setTimeout(() => {
+                controller.personalRevealEffect();
+            }, 500);
+        });
+
+        // 窗口大小改变时重新生成星空
+        window.addEventListener('resize', () => {
+            const starfield = document.getElementById('starfield');
+            starfield.innerHTML = '';
+            createStarfield();
+        });
+    </script>
+</body>
+</html>

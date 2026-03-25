@@ -1,0 +1,1542 @@
+/* ==================== 基础设置与CSS变量 ==================== */
+:root {
+    /* === 星战主题色 === */
+    --color-deep-space: #0a0a0f;
+    --color-space-black: #050508;
+    --color-star-gold: #ffd700;
+    --color-star-gold-dim: #b8860b;
+    --color-neon-blue: #00bfff;
+    --color-neon-cyan: #00ffff;
+    --color-plasma-white: #e0f7ff;
+    --color-hologram: rgba(0, 191, 255, 0.3);
+    
+    /* === 飞船控制台 === */
+    --console-bg: rgba(10, 15, 25, 0.9);
+    --console-border: rgba(0, 191, 255, 0.3);
+    --console-glow: rgba(0, 191, 255, 0.2);
+    
+    /* === 尺寸 === */
+    --nav-height: 120px;
+    --footer-height: 50px;
+    
+    /* === 动画时长 === */
+    --transition-fast: 0.3s;
+    --transition-normal: 0.5s;
+    --transition-slow: 0.8s;
+    --transition-cinematic: 1.5s;
+    
+    /* === 新增：统一间距系统（4px 基数）=== */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-16: 64px;
+    
+    /* === 新增：统一圆角规范 === */
+    --radius-sm: 8px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+    
+    /* === 新增：响应式字体流体计算 === */
+    --text-xs: clamp(0.7rem, 0.65rem + 0.25vw, 0.8rem);
+    --text-sm: clamp(0.8rem, 0.75rem + 0.25vw, 0.9rem);
+    --text-base: clamp(0.9rem, 0.85rem + 0.25vw, 1rem);
+    --text-lg: clamp(1.1rem, 1rem + 0.5vw, 1.3rem);
+    --text-xl: clamp(1.5rem, 1.2rem + 1.5vw, 2.5rem);
+    --text-2xl: clamp(2rem, 1.5rem + 2.5vw, 4rem);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: var(--color-space-black);
+    color: var(--color-plasma-white);
+}
+
+/* ==================== 星空背景 ==================== */
+.starfield {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    background: 
+        radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--transition-slow) ease-in-out infinite;
+}
+
+.star.medium {
+    width: 3px;
+    height: 3px;
+    box-shadow: 0 0 3px rgba(255, 255, 255, 0.8);
+}
+
+.star.bright {
+    width: 4px;
+    height: 4px;
+    box-shadow: 0 0 6px rgba(255, 255, 255, 1), 0 0 12px rgba(255, 255, 255, 0.5);
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* 星空流动动画（跃迁效果） */
+@keyframes starflow {
+    0% { transform: translateY(0) scale(1); opacity: 0.5; }
+    100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+}
+
+/* ==================== 飞船舷窗框架 ==================== */
+.cockpit-frame {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.window-corner {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    border: 2px solid var(--color-star-gold-dim);
+    opacity: 0.4;
+}
+
+.window-corner.tl {
+    top: var(--space-5);
+    left: var(--space-5);
+    border-right: none;
+    border-bottom: none;
+    border-top-left-radius: var(--radius-xl);
+}
+
+.window-corner.tr {
+    top: var(--space-5);
+    right: var(--space-5);
+    border-left: none;
+    border-bottom: none;
+    border-top-right-radius: var(--radius-xl);
+}
+
+.window-corner.bl {
+    bottom: var(--space-5);
+    left: var(--space-5);
+    border-right: none;
+    border-top: none;
+    border-bottom-left-radius: var(--radius-xl);
+}
+
+.window-corner.br {
+    bottom: var(--space-5);
+    right: var(--space-5);
+    border-left: none;
+    border-top: none;
+    border-bottom-right-radius: var(--radius-xl);
+}
+
+/* ==================== 主容器（优化版）==================== */
+.main-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    z-index: 5;
+    padding: var(--space-6);
+    gap: var(--space-4);
+    overflow: hidden;
+}
+
+/* ==================== 导航控制台（优化版）==================== */
+.nav-console {
+    height: auto;
+    min-height: var(--nav-height);
+    max-height: 140px;
+    background: var(--console-bg);
+    border: 1px solid var(--console-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-3) var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    box-shadow: 
+        0 0 30px var(--console-glow),
+        inset 0 0 30px rgba(0, 191, 255, 0.05);
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-console::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        var(--color-neon-blue) 20%, 
+        var(--color-star-gold) 50%, 
+        var(--color-neon-blue) 80%, 
+        transparent 100%
+    );
+    animation: consoleScan 3s linear infinite;
+}
+
+@keyframes consoleScan {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.console-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-neon-cyan);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: #00ff00;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #00ff00;
+    animation: statusPulse 2s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 10px #00ff00; }
+    50% { opacity: 0.6; box-shadow: 0 0 20px #00ff00, 0 0 30px #00ff00; }
+}
+
+.status-text {
+    font-weight: 600;
+}
+
+.console-title {
+    color: var(--color-star-gold);
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.nav-buttons {
+    display: flex;
+    justify-content: center;
+    gap: clamp(12px, 3vw, 30px);
+    flex: 1;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.nav-btn {
+    position: relative;
+    padding: var(--space-2) var(--space-5);
+    background: linear-gradient(180deg, 
+        rgba(30, 40, 60, 0.9) 0%, 
+        rgba(15, 20, 30, 0.95) 100%
+    );
+    border: 2px solid rgba(0, 191, 255, 0.3);
+    border-radius: var(--radius-sm);
+    color: var(--color-plasma-white);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-base);
+    font-weight: 500;
+    letter-spacing: 1px;
+    transition: all var(--transition-fast) ease;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.nav-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(255, 255, 255, 0.1), 
+        transparent
+    );
+    transition: left 0.5s ease;
+}
+
+.nav-btn:hover::before {
+    left: 100%;
+}
+
+.nav-btn:hover {
+    border-color: var(--color-neon-blue);
+    box-shadow: 0 5px 20px rgba(0, 191, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+.nav-btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.nav-btn.active {
+    border-color: var(--color-star-gold);
+    background: linear-gradient(180deg, 
+        rgba(60, 50, 20, 0.9) 0%, 
+        rgba(30, 25, 10, 0.95) 100%
+    );
+}
+
+.nav-btn.active .btn-icon {
+    color: var(--color-star-gold);
+    text-shadow: 0 0 10px var(--color-star-gold);
+}
+
+.btn-icon {
+    font-size: 1.2rem;
+    transition: all var(--transition-fast);
+}
+
+.btn-light {
+    position: absolute;
+    bottom: 3px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 2px;
+    background: var(--color-star-gold);
+    border-radius: 1px;
+    opacity: 0;
+    transition: all var(--transition-fast);
+}
+
+.nav-btn.active .btn-light {
+    opacity: 1;
+    box-shadow: 0 0 15px var(--color-star-gold), 0 0 30px var(--color-star-gold);
+}
+
+.console-decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    height: 8px;
+}
+
+.decoration-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, 
+        transparent, 
+        var(--color-neon-blue), 
+        transparent
+    );
+    opacity: 0.5;
+}
+
+.hologram-projector {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--color-neon-cyan);
+    border-radius: 50%;
+    position: relative;
+    animation: projectorPulse 2s ease-in-out infinite;
+}
+
+.hologram-projector::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px;
+    height: 8px;
+    background: var(--color-neon-cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--color-neon-cyan);
+}
+
+@keyframes projectorPulse {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.1); opacity: 1; }
+}
+
+/* ==================== 内容显示区域（优化版）==================== */
+.content-display {
+    flex: 1;
+    position: relative;
+    margin: 0;
+    background: rgba(10, 15, 25, 0.6);
+    border: 1px solid rgba(0, 191, 255, 0.2);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.5);
+    min-height: 0;
+}
+
+/* ==================== 模块通用样式（优化版）==================== */
+.module {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition-slow) ease,
+                visibility var(--transition-slow) ease;
+    padding: var(--space-6);
+    overflow-y: auto;
+}
+
+.module.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ==================== 模块一：个人信息（优化版）==================== */
+.module-personal {
+    gap: clamp(30px, 5vw, 60px);
+}
+
+.planet-container {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    transition: all var(--transition-cinematic) ease;
+    perspective: 1000px;
+    transform-style: preserve-3d;
+}
+
+.planet {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transform: rotateX(5deg) rotateY(0deg);
+}
+
+/* 行星纹理自转动画 */
+.planet-surface {
+    animation: surfaceRotate 30s linear infinite;
+}
+
+.planet-sphere.terrain {
+    animation: terrainRotate 35s linear infinite;
+}
+
+@keyframes surfaceRotate {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 200% 0%; }
+}
+
+@keyframes terrainRotate {
+    0% { transform: rotateY(0deg); }
+    100% { transform: rotateY(360deg); }
+}
+
+/* 3D球体效果层 */
+.planet-3d {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+}
+
+.planet-sphere {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    transform-style: preserve-3d;
+}
+
+.planet-sphere.main {
+    background: 
+        radial-gradient(circle at 35% 25%, 
+            rgba(255, 200, 150, 0.4) 0%, 
+            transparent 40%
+        ),
+        radial-gradient(circle at 70% 70%, 
+            rgba(100, 50, 20, 0.6) 0%, 
+            transparent 50%
+        ),
+        radial-gradient(ellipse at 30% 30%, 
+            #5a4535 0%, 
+            #9b5523 15%, 
+            #754321 35%, 
+            #4d3827 55%, 
+            #2a1f15 75%, 
+            #0f0a05 100%
+        );
+    box-shadow: 
+        inset -30px -30px 60px rgba(0, 0, 0, 0.9),
+        inset 15px 15px 40px rgba(255, 180, 100, 0.25),
+        0 0 80px rgba(255, 140, 0, 0.4),
+        0 0 150px rgba(255, 100, 0, 0.15);
+}
+
+.planet-sphere.shading {
+    background: radial-gradient(circle at 25% 25%, 
+        rgba(255, 220, 180, 0.3) 0%, 
+        rgba(255, 180, 120, 0.1) 30%,
+        transparent 60%
+    );
+    pointer-events: none;
+}
+
+.planet-sphere.darkness {
+    background: radial-gradient(circle at 80% 80%, 
+        rgba(0, 0, 0, 0.7) 0%, 
+        rgba(0, 0, 0, 0.3) 40%,
+        transparent 70%
+    );
+    pointer-events: none;
+}
+
+.planet-sphere.terrain {
+    background: 
+        radial-gradient(ellipse at 20% 30%, rgba(80, 60, 40, 0.8) 0%, transparent 25%),
+        radial-gradient(ellipse at 60% 20%, rgba(100, 70, 50, 0.6) 0%, transparent 20%),
+        radial-gradient(ellipse at 75% 55%, rgba(70, 50, 30, 0.7) 0%, transparent 30%),
+        radial-gradient(ellipse at 40% 65%, rgba(90, 65, 45, 0.5) 0%, transparent 25%),
+        radial-gradient(ellipse at 85% 80%, rgba(60, 40, 25, 0.6) 0%, transparent 20%);
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+.planet-surface {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: 
+        radial-gradient(circle at 30% 30%, 
+            rgba(74, 55, 40, 0.5) 0%, 
+            transparent 40%
+        ),
+        radial-gradient(circle at 70% 60%, 
+            rgba(60, 40, 25, 0.4) 0%, 
+            transparent 35%
+        );
+    transform-style: preserve-3d;
+    opacity: 0.6;
+}
+
+.planet-atmosphere {
+    position: absolute;
+    top: -15px;
+    left: -15px;
+    right: -15px;
+    bottom: -15px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, 
+        transparent 40%, 
+        rgba(100, 150, 255, 0.15) 60%, 
+        rgba(100, 150, 255, 0.25) 80%,
+        rgba(255, 200, 100, 0.1) 100%
+    );
+    animation: atmospherePulse 4s ease-in-out infinite;
+    transform: translateZ(-10px);
+}
+
+.planet-atmosphere::after {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    right: -20px;
+    bottom: -20px;
+    border-radius: 50%;
+    background: radial-gradient(circle, 
+        transparent 60%, 
+        rgba(255, 140, 0, 0.1) 75%,
+        rgba(255, 100, 0, 0.05) 100%
+    );
+    pointer-events: none;
+}
+
+@keyframes atmospherePulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+.planet-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 180%;
+    height: 60px;
+    border: 3px solid rgba(255, 200, 100, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) rotateX(75deg);
+    box-shadow: 
+        0 0 20px rgba(255, 200, 100, 0.2),
+        inset 0 0 20px rgba(255, 200, 100, 0.1);
+    transform-style: preserve-3d;
+}
+
+.planet-ring::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    right: -8px;
+    bottom: -8px;
+    border: 2px solid rgba(255, 200, 100, 0.15);
+    border-radius: 50%;
+    transform: translateZ(-5px);
+}
+
+.planet-ring::after {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    right: 5px;
+    bottom: 5px;
+    border: 1px solid rgba(255, 200, 100, 0.2);
+    border-radius: 50%;
+    transform: translateZ(5px);
+}
+
+.orbit-particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.orbit-particles span {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: var(--color-star-gold);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--color-star-gold);
+    animation: orbit 8s linear infinite;
+}
+
+.orbit-particles span:nth-child(1) { animation-delay: 0s; top: 10%; left: 50%; }
+.orbit-particles span:nth-child(2) { animation-delay: 1.3s; top: 30%; right: 5%; }
+.orbit-particles span:nth-child(3) { animation-delay: 2.6s; bottom: 30%; right: 5%; }
+.orbit-particles span:nth-child(4) { animation-delay: 4s; bottom: 10%; left: 50%; }
+.orbit-particles span:nth-child(5) { animation-delay: 5.3s; bottom: 30%; left: 5%; }
+.orbit-particles span:nth-child(6) { animation-delay: 6.6s; top: 30%; left: 5%; }
+
+@keyframes orbit {
+    0% { transform: rotate(0deg) translateX(150px) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: rotate(360deg) translateX(150px) rotate(-360deg); opacity: 0; }
+}
+
+/* 个人信息文字（优化版） */
+.personal-info {
+    max-width: min(400px, 90vw);
+    width: 100%;
+}
+
+.name {
+    font-size: var(--text-2xl);
+    font-weight: 800;
+    margin-bottom: var(--space-6);
+    display: flex;
+    gap: var(--space-1);
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.name-char {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(30px) scale(0.8);
+    background: linear-gradient(180deg, var(--color-star-gold) 0%, var(--color-star-gold-dim) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+    transition: all var(--transition-slow) ease;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    background: rgba(0, 191, 255, 0.1);
+    border: 1px solid rgba(0, 191, 255, 0.2);
+    border-radius: var(--radius-md);
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: all var(--transition-slow) ease;
+    cursor: pointer;
+}
+
+.contact-item:hover {
+    background: rgba(0, 191, 255, 0.2);
+    border-color: var(--color-neon-blue);
+    box-shadow: 0 0 20px rgba(0, 191, 255, 0.2);
+}
+
+.contact-icon {
+    font-size: 1.5rem;
+}
+
+.contact-detail {
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-detail .label {
+    font-size: var(--text-xs);
+    color: var(--color-neon-cyan);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.contact-detail .value {
+    font-size: var(--text-base);
+    color: var(--color-plasma-white);
+    font-family: 'Courier New', monospace;
+    letter-spacing: 1px;
+}
+
+.identity-badge {
+    position: relative;
+    display: inline-block;
+    padding: var(--space-3) var(--space-5);
+    background: linear-gradient(135deg, 
+        rgba(255, 215, 0, 0.2) 0%, 
+        rgba(255, 215, 0, 0.05) 100%
+    );
+    border: 2px solid var(--color-star-gold);
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.badge-glow {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(255, 215, 0, 0.3), 
+        transparent
+    );
+    animation: badgeGlow 3s ease-in-out infinite;
+}
+
+@keyframes badgeGlow {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+.badge-text {
+    position: relative;
+    color: var(--color-star-gold);
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+/* ==================== 模块二：职业简介（优化版）==================== */
+.hatch-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.hatch {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        rgba(10, 15, 25, 0.98) 0%, 
+        rgba(20, 30, 50, 0.95) 100%
+    );
+    border: 1px solid var(--color-neon-blue);
+    transition: transform var(--transition-slow) cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hatch.left {
+    left: 0;
+    border-right: 2px solid var(--color-neon-blue);
+}
+
+.hatch.right {
+    right: 0;
+    border-left: 2px solid var(--color-neon-blue);
+}
+
+.hatch::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 30px;
+    height: 100px;
+    background: var(--color-neon-blue);
+    transform: translateY(-50%);
+    opacity: 0.3;
+}
+
+.hatch.left::after { right: 20px; }
+.hatch.right::after { left: 20px; }
+
+.career-content {
+    max-width: min(800px, 95vw);
+    width: 100%;
+    padding: var(--space-5);
+    transition: all var(--transition-slow);
+    container-type: inline-size;
+    container-name: career;
+}
+
+.career-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    margin-bottom: var(--space-8);
+}
+
+.rank-insignia {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.insignia-bar {
+    width: 40px;
+    height: 6px;
+    background: var(--color-neon-blue);
+    border-radius: 3px;
+    box-shadow: 0 0 10px var(--color-neon-blue);
+}
+
+.career-title {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    color: var(--color-neon-blue);
+    text-shadow: 0 0 20px rgba(0, 191, 255, 0.5);
+}
+
+.title-line {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all var(--transition-slow) ease;
+}
+
+.career-body {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-6);
+    margin-bottom: var(--space-8);
+}
+
+.info-panel {
+    background: rgba(0, 191, 255, 0.05);
+    border: 1px solid rgba(0, 191, 255, 0.2);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: all var(--transition-fast);
+}
+
+.info-panel:hover {
+    border-color: var(--color-neon-blue);
+    box-shadow: 0 0 30px rgba(0, 191, 255, 0.2);
+}
+
+.panel-header {
+    padding: var(--space-3) var(--space-4);
+    background: rgba(0, 191, 255, 0.1);
+    border-bottom: 1px solid rgba(0, 191, 255, 0.2);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-neon-cyan);
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.panel-icon {
+    font-size: 1.2rem;
+}
+
+.panel-content {
+    padding: var(--space-4);
+}
+
+.tag-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.tech-tag {
+    padding: var(--space-1) var(--space-3);
+    background: rgba(0, 191, 255, 0.15);
+    border: 1px solid rgba(0, 191, 255, 0.3);
+    border-radius: 20px;
+    font-size: var(--text-sm);
+    color: var(--color-plasma-white);
+    transition: all var(--transition-fast);
+}
+
+.tech-tag:hover {
+    background: rgba(0, 191, 255, 0.3);
+    border-color: var(--color-neon-blue);
+    box-shadow: 0 0 15px rgba(0, 191, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+.ability-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.ability-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.ability-bar {
+    height: 8px;
+    background: rgba(0, 191, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.ability-fill {
+    height: 100%;
+    width: var(--fill);
+    background: linear-gradient(90deg, var(--color-neon-blue), var(--color-neon-cyan));
+    border-radius: 4px;
+    box-shadow: 0 0 10px rgba(0, 191, 255, 0.5);
+    animation: fillBar 1.5s ease-out forwards;
+}
+
+@keyframes fillBar {
+    0% { width: 0; }
+    100% { width: var(--fill); }
+}
+
+.ability-item span {
+    font-size: var(--text-sm);
+    color: var(--color-plasma-white);
+}
+
+.experience-timeline {
+    background: linear-gradient(135deg, 
+        rgba(255, 215, 0, 0.1) 0%, 
+        rgba(255, 215, 0, 0.02) 100%
+    );
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    position: relative;
+    overflow: hidden;
+}
+
+.experience-timeline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--color-star-gold), transparent);
+}
+
+.timeline-header {
+    font-size: var(--text-base);
+    color: var(--color-star-gold);
+    font-weight: 600;
+    margin-bottom: var(--space-3);
+    letter-spacing: 2px;
+}
+
+.timeline-content {
+    color: rgba(224, 247, 255, 0.8);
+    line-height: 1.8;
+}
+
+/* ==================== 模块三：技能展示（优化版）==================== */
+.module-skills {
+    display: flex;
+    flex-direction: column;
+    container-type: inline-size;
+    container-name: skills;
+}
+
+.hyperspace-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    overflow: hidden;
+    z-index: 5;
+    transition: opacity var(--transition-fast);
+}
+
+.hyperspace-lines {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+}
+
+.hyperspace-line {
+    position: absolute;
+    width: 2px;
+    height: 100px;
+    background: linear-gradient(180deg, 
+        transparent, 
+        var(--color-neon-cyan), 
+        transparent
+    );
+    animation: hyperspeed 0.5s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes hyperspeed {
+    0% { 
+        transform: translateY(-50vh) scaleY(0.5); 
+        opacity: 0; 
+    }
+    50% { 
+        opacity: 1; 
+    }
+    100% { 
+        transform: translateY(50vh) scaleY(2); 
+        opacity: 0; 
+    }
+}
+
+.skills-core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 200px;
+    height: 200px;
+    opacity: 0;
+    transition: all var(--transition-slow);
+    z-index: 8;
+}
+
+.core-orb {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle, 
+        var(--color-neon-cyan) 0%, 
+        rgba(0, 191, 255, 0.5) 40%, 
+        transparent 70%
+    );
+    box-shadow: 
+        0 0 60px var(--color-neon-cyan),
+        0 0 120px rgba(0, 191, 255, 0.5),
+        inset 0 0 40px rgba(255, 255, 255, 0.5);
+    animation: corePulse 1s ease-in-out infinite;
+}
+
+@keyframes corePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: clamp(20px, 3vw, 40px);
+    max-width: min(1000px, 95vw);
+    width: 100%;
+    z-index: 6;
+    padding: var(--space-2);
+}
+
+.skill-card {
+    position: relative;
+    padding: clamp(20px, 2.5vw, 30px);
+    background: rgba(10, 15, 25, 0.8);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    opacity: 0;
+    transform: scale(0.8) rotateY(90deg);
+    transition: all var(--transition-slow) ease;
+    cursor: pointer;
+}
+
+.card-shield {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border: 2px solid rgba(0, 191, 255, 0.3);
+    border-radius: var(--radius-lg);
+    box-shadow: 
+        0 0 20px rgba(0, 191, 255, 0.1),
+        inset 0 0 30px rgba(0, 191, 255, 0.05);
+    transition: all var(--transition-fast);
+}
+
+.card-shield::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 20px;
+    right: 20px;
+    height: 2px;
+    background: linear-gradient(90deg, 
+        transparent, 
+        var(--color-neon-cyan), 
+        transparent
+    );
+}
+
+.card-shield::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 20px;
+    right: 20px;
+    height: 2px;
+    background: linear-gradient(90deg, 
+        transparent, 
+        var(--color-neon-cyan), 
+        transparent
+    );
+}
+
+.skill-icon {
+    width: clamp(60px, 8vw, 80px);
+    height: clamp(60px, 8vw, 80px);
+    margin: 0 auto var(--space-4);
+    color: var(--color-neon-cyan);
+    filter: drop-shadow(0 0 10px rgba(0, 191, 255, 0.5));
+}
+
+.skill-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.skill-name {
+    font-size: var(--text-lg);
+    color: var(--color-plasma-white);
+    margin-bottom: var(--space-2);
+    font-weight: 600;
+}
+
+.skill-desc {
+    font-size: var(--text-sm);
+    color: rgba(224, 247, 255, 0.7);
+    margin-bottom: var(--space-4);
+    line-height: 1.5;
+}
+
+.skill-level {
+    display: flex;
+    justify-content: center;
+}
+
+.level-dots {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.level-dots span {
+    width: 12px;
+    height: 12px;
+    border: 2px solid rgba(0, 191, 255, 0.3);
+    border-radius: 50%;
+    transition: all var(--transition-fast);
+}
+
+.level-dots span.active {
+    background: var(--color-neon-cyan);
+    border-color: var(--color-neon-cyan);
+    box-shadow: 0 0 10px var(--color-neon-cyan);
+}
+
+@keyframes cardBreathing {
+    0%, 100% { 
+        box-shadow: 0 0 20px rgba(0, 191, 255, 0.1), inset 0 0 30px rgba(0, 191, 255, 0.05); 
+    }
+    50% { 
+        box-shadow: 0 0 40px rgba(0, 191, 255, 0.2), inset 0 0 40px rgba(0, 191, 255, 0.1); 
+    }
+}
+
+.skill-card.visible .card-shield {
+    animation: cardBreathing 3s ease-in-out infinite;
+}
+
+/* ==================== 特效层 ==================== */
+.scan-line {
+    position: fixed;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: linear-gradient(180deg, 
+        transparent, 
+        var(--color-neon-blue), 
+        transparent
+    );
+    opacity: 0;
+    z-index: 100;
+    pointer-events: none;
+}
+
+@keyframes scanDown {
+    0% { top: -100px; }
+    100% { top: 100%; }
+}
+
+.transition-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    opacity: 0;
+    z-index: 99;
+    pointer-events: none;
+    transition: opacity var(--transition-fast);
+}
+
+/* ==================== 底部控制台状态（优化版）==================== */
+.console-footer {
+    height: auto;
+    min-height: var(--footer-height);
+    background: var(--console-bg);
+    border: 1px solid var(--console-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-2) var(--space-4);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+    box-shadow: 0 0 20px var(--console-glow);
+}
+
+.footer-readout {
+    font-family: 'Courier New', monospace;
+    font-size: var(--text-sm);
+    color: var(--color-neon-cyan);
+    letter-spacing: 1px;
+    transition: opacity 0.2s;
+}
+
+.footer-readout::before {
+    content: '> ';
+    color: var(--color-star-gold);
+}
+
+.footer-indicators {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(100, 100, 100, 0.5);
+    transition: all var(--transition-fast);
+}
+
+/* ==================== 全息文字效果 ==================== */
+.hologram-text {
+    position: relative;
+}
+
+.hologram-text::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 191, 255, 0.03) 2px,
+        rgba(0, 191, 255, 0.03) 4px
+    );
+    pointer-events: none;
+    animation: hologramScan 8s linear infinite;
+}
+
+@keyframes hologramScan {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(10px); }
+}
+
+/* ==================== 容器查询（现代浏览器）==================== */
+@container skills (max-width: 600px) {
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .skill-card {
+        display: flex;
+        align-items: center;
+        text-align: left;
+        gap: var(--space-4);
+    }
+    
+    .skill-icon {
+        margin: 0;
+        flex-shrink: 0;
+    }
+    
+    .skill-content {
+        flex: 1;
+    }
+    
+    .skill-desc {
+        margin-bottom: var(--space-2);
+    }
+}
+
+@container career (max-width: 500px) {
+    .career-header {
+        flex-direction: column;
+        gap: var(--space-3);
+        text-align: center;
+    }
+    
+    .rank-insignia {
+        flex-direction: row;
+        justify-content: center;
+    }
+}
+
+/* ==================== 响应式设计（优化版）==================== */
+@media (max-width: 1024px) {
+    .main-container {
+        padding: var(--space-4);
+        gap: var(--space-3);
+    }
+    
+    .nav-buttons {
+        gap: 15px;
+    }
+    
+    .nav-btn {
+        padding: var(--space-1) var(--space-4);
+    }
+    
+    .module-personal {
+        flex-direction: column;
+        gap: var(--space-6);
+    }
+    
+    .planet-container {
+        width: min(200px, 50vw);
+        height: min(200px, 50vw);
+        perspective: 800px;
+    }
+    
+    .career-body {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-console {
+        min-height: auto;
+        padding: var(--space-3);
+    }
+    
+    .nav-buttons {
+        flex-direction: column;
+        gap: var(--space-2);
+    }
+    
+    .nav-btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .console-header {
+        flex-direction: column;
+        gap: var(--space-1);
+        text-align: center;
+    }
+    
+    .skills-grid {
+        grid-template-columns: 1fr;
+        max-height: 70vh;
+        overflow-y: auto;
+    }
+    
+    .module {
+        padding: var(--space-4);
+    }
+}
+
+@media (max-width: 480px) {
+    .main-container {
+        padding: var(--space-2);
+        gap: var(--space-2);
+    }
+    
+    .planet-container {
+        width: 160px;
+        height: 160px;
+    }
+    
+    .contact-item {
+        padding: var(--space-2) var(--space-3);
+    }
+    
+    .skill-card {
+        padding: var(--space-4);
+    }
+    
+    .window-corner {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .career-content {
+        padding: var(--space-3);
+    }
+    
+    .console-decoration {
+        display: none;
+    }
+}
+
+@media (max-width: 375px) {
+    .nav-btn {
+        padding: var(--space-1) var(--space-3);
+        font-size: var(--text-sm);
+    }
+    
+    .contact-detail .value {
+        font-size: var(--text-sm);
+    }
+}
+
+/* ==================== 动画关键帧补全 ==================== */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* 通用过渡类 */
+.fade-in { animation: fadeIn var(--transition-slow) ease forwards; }
+.slide-up { animation: slideInUp var(--transition-slow) ease forwards; }
+.slide-left { animation: slideInLeft var(--transition-slow) ease forwards; }
+.scale-in { animation: scaleIn var(--transition-slow) ease forwards; }
+
+/* 延迟工具类 */
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+.delay-5 { animation-delay: 0.5s; }
